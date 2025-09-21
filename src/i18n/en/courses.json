@@ -1,0 +1,6 @@
+{
+  "COURSE_ID_NF": "Course with this ID is not found",
+  "NO_COURSES": "There are no courses!",
+  "COURSE_NF": "Course not found!",
+  "USER_ALREADY_ENROLLED": "User is already enrolled in this course"
+}
