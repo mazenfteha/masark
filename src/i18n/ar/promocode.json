@@ -1,0 +1,9 @@
+{
+    "PROMOCODE_ALREADY_EXISTS": " رمز ترويجي بهذا الرمز موجود بالفعل. ",
+    "PROMOCODE_NOT_FOUND": " لم يتم العثور على الرمز الترويجي. ",
+    "PROMOCODE_EXPIRED": " انتهت صلاحية هذا الرمز الترويجي. ",
+    "PROMOCODE_INACTIVE": " هذا الرمز الترويجي غير نشط. ",
+    "PROMOCODE_USAGE_LIMIT_REACHED": " لقد وصل هذا الرمز الترويجي إلى حد الاستخدام الخاص به. ",
+    "PROMOCODE_MINIMUM_ORDER_NOT_MET": " مبلغ الطلب لا يلبي الحد الأدنى المطلوب لهذا الرمز الترويجي. ",
+    "PROMOCODE_APPLIED_SUCCESSFULLY": " تم تطبيق الرمز الترويجي بنجاح. "
+}

@@ -20,6 +20,7 @@ import { MoodleModule } from './moodle/moodle.module';
 import { TrainersModule } from './trainers/trainers.module';
 import { CoursesModule } from './courses/courses.module';
 import { PaymobModule } from './paymob/paymob.module';
+import { PromocodeModule } from './promocode/promocode.module';
 
 @Module({
   imports: [
@@ -50,6 +51,7 @@ import { PaymobModule } from './paymob/paymob.module';
     TrainersModule,
     CoursesModule,
     PaymobModule,
+    PromocodeModule,
   ],
   controllers: [],
   providers: [],

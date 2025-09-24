@@ -1,0 +1,9 @@
+{
+    "PROMOCODE_ALREADY_EXISTS": "Promocode with this code already exists.",
+    "PROMOCODE_NOT_FOUND": "Promocode not found.",
+    "PROMOCODE_EXPIRED": "This promocode has expired.",
+    "PROMOCODE_INACTIVE": "This promocode is inactive.",
+    "PROMOCODE_USAGE_LIMIT_REACHED": "This promocode has reached its usage limit.",
+    "PROMOCODE_MINIMUM_ORDER_NOT_MET": "The order amount does not meet the minimum required for this promocode.",
+    "PROMOCODE_APPLIED_SUCCESSFULLY": "Promocode applied successfully."
+}
