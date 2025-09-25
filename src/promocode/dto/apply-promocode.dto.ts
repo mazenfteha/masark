@@ -18,10 +18,4 @@ export class ApplyPromocodeDto {
         message: i18nValidationMessage('validation.COURSE_ID_MUST_BE_STRING'),
     })
     courseId: string;
-
-    @IsOptional()
-    @IsString({
-        message: i18nValidationMessage('validation.USER_ID_MUST_BE_STRING'),
-    })
-    userId?: string;
 }

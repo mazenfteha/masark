@@ -5,5 +5,6 @@
     "PROMOCODE_INACTIVE": " هذا الرمز الترويجي غير نشط. ",
     "PROMOCODE_USAGE_LIMIT_REACHED": " لقد وصل هذا الرمز الترويجي إلى حد الاستخدام الخاص به. ",
     "PROMOCODE_MINIMUM_ORDER_NOT_MET": " مبلغ الطلب لا يلبي الحد الأدنى المطلوب لهذا الرمز الترويجي. ",
-    "PROMOCODE_APPLIED_SUCCESSFULLY": " تم تطبيق الرمز الترويجي بنجاح. "
+    "PROMOCODE_APPLIED_SUCCESSFULLY": " تم تطبيق الرمز الترويجي بنجاح. ",
+    "PROMOCODE_ALREADY_USED_BY_USER": " تم استخدام هذا الرمز الترويجي بالفعل من قبل هذا المستخدم. "
 }

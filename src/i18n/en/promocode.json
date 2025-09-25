@@ -5,5 +5,6 @@
     "PROMOCODE_INACTIVE": "This promocode is inactive.",
     "PROMOCODE_USAGE_LIMIT_REACHED": "This promocode has reached its usage limit.",
     "PROMOCODE_MINIMUM_ORDER_NOT_MET": "The order amount does not meet the minimum required for this promocode.",
-    "PROMOCODE_APPLIED_SUCCESSFULLY": "Promocode applied successfully."
+    "PROMOCODE_APPLIED_SUCCESSFULLY": "Promocode applied successfully.",
+    "PROMOCODE_ALREADY_USED_BY_USER": "This promocode has already been used by this user."
 }

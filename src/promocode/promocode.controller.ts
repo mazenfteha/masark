@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Patch, Param, Delete, Body, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Put, Patch, Param, Delete, Body, UseGuards, Req } from '@nestjs/common';
 import { CreatePromocodeDto } from './dto/create-promocode.dto';
 import { UpdatePromocodeDto } from './dto/update-promocode.dto';
 import { UpdatePromocodeStatusDto } from './dto/update-promocode-status.dto';
@@ -13,6 +13,7 @@ import { ApplyPromocodeService } from './services/applyPromocode.service';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { AccessTokenGuard } from 'src/auth/guards/accessToken.guard';
 import { RolesGuard } from 'src/common/guards/roles.guard';
+import AuthRequest from 'src/auth/types/authRequest';
 
 @Controller('promocode')
 export class PromocodeController {
@@ -35,12 +36,14 @@ export class PromocodeController {
   }
 
   // List all promo codes
+  @UseGuards(AccessTokenGuard)
   @Get()
   findAll() {
     return this.getAllPromocodeService.findAll();
   }
 
   // Get single promo code by ID
+  @UseGuards(AccessTokenGuard)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.getOnePromocodeService.findOne(id);
@@ -71,11 +74,10 @@ export class PromocodeController {
   }
 
   // Validate and apply promo code (assign promocode to courses)
-  @Roles(["admin"])
-  @UseGuards(AccessTokenGuard, RolesGuard)
+  @UseGuards(AccessTokenGuard)
   @Post('apply-promocode')
-  applyPromocode(@Body() applyPromocodeDto: ApplyPromocodeDto) {
-    return this.applyPromocodeService.applyPromocode(applyPromocodeDto);
+  applyPromocode(@Body() applyPromocodeDto: ApplyPromocodeDto, @Req() req: AuthRequest) {
+    return this.applyPromocodeService.applyPromocode(applyPromocodeDto, req.user.id);
   }
 
 }

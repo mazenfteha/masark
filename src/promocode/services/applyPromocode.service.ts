@@ -14,8 +14,8 @@ export class ApplyPromocodeService {
     private readonly i18n: I18nService,
   ) { }
 
-  async applyPromocode(applyPromocodeDto: ApplyPromocodeDto) {
-    const { code, courseId, userId } = applyPromocodeDto;
+  async applyPromocode(applyPromocodeDto: ApplyPromocodeDto, userId: string) {
+    const { code, courseId } = applyPromocodeDto;
     // Find promocode by code
     const promocode = await this.PromocodeModel.findOne({ code });
     if (!promocode) {
@@ -47,9 +47,21 @@ export class ApplyPromocodeService {
       throw new BadRequestException(this.i18n.t('promocode.PROMOCODE_NOT_APPLICABLE_TO_COURSE'));
     }
 
+    // Check if user already applied this promocode for the same course
+    if (userId) {
+      // If applicableToUsers is used to track user-course pairs, you may need a more complex structure. For now, check if userId exists.
+      if (promocode.applicableToUsers && promocode.applicableToUsers.includes(userId)) {
+        throw new BadRequestException(this.i18n.t('promocode.PROMOCODE_ALREADY_USED_BY_USER'));
+      }
+    }
+
 
     // Increment usedCount
     promocode.usedCount += 1;
+    // Save userId to applicableToUsers array if provided and not already present
+    if (userId && (!promocode.applicableToUsers || !promocode.applicableToUsers.includes(userId))) {
+      promocode.applicableToUsers.push(userId);
+    }
     await promocode.save();
     // Return discount info
     return {
